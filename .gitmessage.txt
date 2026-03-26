@@ -1,0 +1,9 @@
+[TIPO] asunto (máx 50 caracteres)
+
+Descripción clara del cambio realizado.
+
+- Detalle 1
+- Detalle 2
+- Detalle 3
+
+Resuelve: #
