@@ -29,59 +29,72 @@ class ComandaController extends Controller
         return view('empleado.comandas.create', compact('mesas', 'productos'));
     }
 
-    public function store(Request $request)
-    {
-        $request->validate([
-            'mesa_id' => 'required|exists:mesas,id',
-            'productos' => 'required|array',
-            'productos.*.id' => 'required|exists:productos,id',
-            'productos.*.cantidad' => 'required|integer|min:1',
-            'notas' => 'nullable|string',
-        ]);
+public function store(Request $request)
+{
+    $request->validate([
+        'mesa_id' => 'required|exists:mesas,id',
+        'productos' => 'required|array',
+        'productos.*.id' => 'required|exists:productos,id',
+        'productos.*.cantidad' => 'required|integer|min:1',
+        'notas' => 'nullable|string',
+    ]);
 
-        // Crear pedido
-        $pedido = Pedido::create([
-            'user_id' => Auth::id(),
-            'mesa_id' => $request->mesa_id,
-            'tipo' => 'local',
-            'estado' => 'pendiente',
-            'subtotal' => 0,
-            'impuesto' => 0,
-            'total' => 0,
-            'notas' => $request->notas,
-        ]);
-
-        $subtotal = 0;
-
-        // Agregar productos
-        foreach ($request->productos as $item) {
-            $producto = Producto::find($item['id']);
-            $subtotalItem = $producto->precio * $item['cantidad'];
-            
-            $pedido->detalles()->create([
-                'producto_id' => $producto->id,
-                'cantidad' => $item['cantidad'],
-                'precio_unitario' => $producto->precio,
-                'subtotal' => $subtotalItem,
-                'notas' => $item['notas'] ?? null,
-            ]);
-
-            $subtotal += $subtotalItem;
+    // VALIDAR STOCK DE TODOS LOS PRODUCTOS
+    foreach ($request->productos as $item) {
+        $producto = Producto::find($item['id']);
+        if ($producto->stock < $item['cantidad']) {
+            return redirect()->back()->with('error', 
+                "Stock insuficiente para '{$producto->nombre}'. Disponible: {$producto->stock}"
+            )->withInput();
         }
+    }
 
-        // Actualizar totales
-        $pedido->update([
-            'subtotal' => $subtotal,
-            'impuesto' => $subtotal * 0.16,
-            'total' => $subtotal * 1.16,
+    // Crear pedido
+    $pedido = Pedido::create([
+        'user_id' => Auth::id(),
+        'mesa_id' => $request->mesa_id,
+        'tipo' => 'local',
+        'estado' => 'pendiente',
+        'subtotal' => 0,
+        'impuesto' => 0,
+        'total' => 0,
+        'notas' => $request->notas,
+    ]);
+
+    $subtotal = 0;
+
+    // Agregar productos y ACTUALIZAR STOCK
+    foreach ($request->productos as $item) {
+        $producto = Producto::find($item['id']);
+        $subtotalItem = $producto->precio * $item['cantidad'];
+        
+        $pedido->detalles()->create([
+            'producto_id' => $producto->id,
+            'cantidad' => $item['cantidad'],
+            'precio_unitario' => $producto->precio,
+            'subtotal' => $subtotalItem,
+            'notas' => $item['notas'] ?? null,
         ]);
 
-        // Actualizar estado de la mesa
-        Mesa::where('id', $request->mesa_id)->update(['estado' => 'ocupada']);
-
-        return redirect()->route('empleado.comandas.index')
-            ->with('success', 'Comanda creada exitosamente');
+        // RESTAR STOCK
+        $producto->decrement('stock', $item['cantidad']);
+        
+        $subtotal += $subtotalItem;
     }
+
+    // Actualizar totales
+    $pedido->update([
+        'subtotal' => $subtotal,
+        'impuesto' => $subtotal * 0.16,
+        'total' => $subtotal * 1.16,
+    ]);
+
+    // Actualizar estado de la mesa
+    Mesa::where('id', $request->mesa_id)->update(['estado' => 'ocupada']);
+
+    return redirect()->route('empleado.comandas.index')
+        ->with('success', 'Comanda creada exitosamente');
+}
 
     public function show($id)
     {

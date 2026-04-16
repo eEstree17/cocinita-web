@@ -4,7 +4,7 @@
 
 @section('content')
 <style>
-    /* Animaciones */
+    /* Animaciones - Mantienen igual */
     @keyframes float {
         0%, 100% { transform: translateY(0px); }
         50% { transform: translateY(-10px); }
@@ -119,6 +119,14 @@
         border-color: #ff8c00;
         box-shadow: 0 0 0 4px rgba(255,140,0,0.2);
         background: rgba(55, 65, 81, 0.8);
+    }
+    
+    .input-moderno:disabled,
+    .input-moderno[readonly] {
+        background: rgba(55, 65, 81, 0.3);
+        cursor: not-allowed;
+        border-color: rgba(255,140,0,0.1);
+        color: rgba(255,255,255,0.5);
     }
     
     .input-moderno::placeholder {
@@ -274,9 +282,90 @@
         -webkit-text-fill-color: transparent;
         background-clip: text;
     }
+
+    .info-field {
+        background: rgba(55, 65, 81, 0.3);
+        border-radius: 16px;
+        padding: 14px 20px;
+        border: 1px solid rgba(255,140,0,0.1);
+    }
+
+    .info-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #ff8c00;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .info-value {
+        color: white;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    /* Estilos para validación en tiempo real */
+    .input-moderno.is-valid {
+        border-color: #10b981;
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+    
+    .input-moderno.is-invalid {
+        border-color: #ef4444;
+        box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+    }
+    
+    .valid-feedback {
+        color: #10b981;
+        font-size: 0.75rem;
+        margin-top: 5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .invalid-feedback {
+        color: #ef4444;
+        font-size: 0.75rem;
+        margin-top: 5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .password-strength {
+        margin-top: 8px;
+        height: 4px;
+        border-radius: 4px;
+        background: rgba(55, 65, 81, 0.5);
+        overflow: hidden;
+    }
+    
+    .password-strength-bar {
+        height: 100%;
+        width: 0%;
+        transition: all 0.3s ease;
+        border-radius: 4px;
+    }
+    
+    .strength-weak { background: #ef4444; width: 25%; }
+    .strength-medium { background: #f59e0b; width: 50%; }
+    .strength-strong { background: #10b981; width: 75%; }
+    .strength-very-strong { background: #10b981; width: 100%; }
+    
+    .strength-text {
+        font-size: 0.7rem;
+        margin-top: 5px;
+    }
+    
+    .strength-text-weak { color: #ef4444; }
+    .strength-text-medium { color: #f59e0b; }
+    .strength-text-strong { color: #10b981; }
+    .strength-text-very-strong { color: #10b981; }
 </style>
 
-<!-- Formas flotantes de fondo -->
+<!-- Formas flotantes de fondo (mantén igual) -->
 <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
     <div class="floating-shape" style="top: 10%; left: 5%; width: 300px; height: 300px;"></div>
     <div class="floating-shape" style="bottom: 20%; right: 10%; width: 400px; height: 400px; background: radial-gradient(circle at 30% 30%, rgba(255,0,128,0.15), transparent 70%);"></div>
@@ -285,16 +374,16 @@
 <div class="relative z-10 min-h-screen bg-gradient-to-b from-transparent via-transparent to-transparent pt-24 pb-12">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <!-- Botón de regresar con animación -->
+        <!-- Botón de regresar -->
         <a href="{{ route('cliente.dashboard') }}" class="inline-flex items-center gap-2 text-orange-500 hover:text-orange-400 mb-6 transition group animate-slide-left">
             <i class="fas fa-arrow-left group-hover:-translate-x-1 transition"></i>
             Volver al Dashboard
         </a>
 
-        <!-- Tarjeta principal de perfil -->
+        <!-- Tarjeta principal -->
         <div class="glass-card overflow-hidden animate-slide-up delay-1">
             
-            <!-- Header con gradiente y avatar -->
+            <!-- Header -->
             <div class="profile-header p-8">
                 <div class="flex flex-col md:flex-row items-center gap-6 relative z-10">
                     <div class="avatar-large animate-float">
@@ -315,7 +404,7 @@
             <!-- Contenido -->
             <div class="p-8">
                 
-                <!-- Mensaje de éxito -->
+                <!-- Mensajes de sesión -->
                 @if(session('success'))
                     <div class="mb-6 p-4 bg-green-500/20 border border-green-500/30 rounded-xl text-green-500 flex items-center gap-3 animate-slide-up">
                         <i class="fas fa-check-circle text-xl"></i>
@@ -323,7 +412,6 @@
                     </div>
                 @endif
 
-                <!-- Mensajes de error -->
                 @if($errors->any())
                     <div class="mb-6 p-4 bg-red-500/20 border border-red-500/30 rounded-xl text-red-500 animate-slide-up">
                         <div class="flex items-center gap-3 mb-2">
@@ -338,57 +426,76 @@
                     </div>
                 @endif
 
-                <!-- Datos personales -->
+                <!-- Información de la cuenta (solo lectura) -->
                 <div class="mb-10 animate-slide-up delay-2">
                     <h2 class="section-title flex items-center gap-2">
                         <i class="fas fa-user-circle text-orange-500"></i>
-                        Datos personales
+                        Información de la cuenta
                     </h2>
                     
-                    <form action="{{ route('cliente.perfil.update') }}" method="POST">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="info-field">
+                            <div class="info-label">
+                                <i class="fas fa-user mr-1"></i> Nombre completo
+                            </div>
+                            <div class="info-value">{{ Auth::user()->name }}</div>
+                        </div>
+                        
+                        <div class="info-field">
+                            <div class="info-label">
+                                <i class="fas fa-envelope mr-1"></i> Correo electrónico
+                            </div>
+                            <div class="info-value">{{ Auth::user()->email }}</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Formulario para datos editables con validaciones -->
+                    <form action="{{ route('cliente.perfil.update') }}" method="POST" id="perfilForm">
                         @csrf
                         @method('PUT')
                         
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div class="md:col-span-2">
+                        <div class="grid grid-cols-1 gap-6">
+                            <div>
                                 <label class="block text-gray-400 mb-2 text-sm font-medium">
-                                    <i class="fas fa-user mr-2 text-orange-500"></i>
-                                    Nombre completo
+                                    <i class="fas fa-phone mr-2 text-orange-500"></i>
+                                    Teléfono <span class="text-gray-500 text-xs">(solo números)</span>
                                 </label>
-                                <input type="text" name="name" value="{{ old('name', Auth::user()->name) }}" 
-                                       class="input-moderno" required>
-                            </div>
-                            
-                            <div class="md:col-span-2">
-                                <label class="block text-gray-400 mb-2 text-sm font-medium">
-                                    <i class="fas fa-envelope mr-2 text-orange-500"></i>
-                                    Correo electrónico
-                                </label>
-                                <input type="email" name="email" value="{{ old('email', Auth::user()->email) }}" 
-                                       class="input-moderno" required>
+                                <input type="tel" 
+                                       name="telefono" 
+                                       id="telefono"
+                                       value="{{ old('telefono', Auth::user()->telefono) }}" 
+                                       class="input-moderno" 
+                                       placeholder="Ej. 5512345678"
+                                       maxlength="15"
+                                       pattern="[0-9]+"
+                                       oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                <div class="valid-feedback" style="display: none;">
+                                    <i class="fas fa-check-circle"></i> Número válido
+                                </div>
+                                <div class="invalid-feedback" style="display: none;">
+                                    <i class="fas fa-exclamation-circle"></i> Solo se permiten números
+                                </div>
                             </div>
                             
                             <div>
                                 <label class="block text-gray-400 mb-2 text-sm font-medium">
-                                    <i class="fas fa-phone mr-2 text-orange-500"></i>
-                                    Teléfono
-                                </label>
-                                <input type="text" name="telefono" value="{{ old('telefono', Auth::user()->telefono) }}" 
-                                       class="input-moderno" placeholder="Ej. 55 1234 5678">
-                            </div>
-                            
-                            <div class="md:col-span-2">
-                                <label class="block text-gray-400 mb-2 text-sm font-medium">
                                     <i class="fas fa-map-marker-alt mr-2 text-orange-500"></i>
                                     Dirección
                                 </label>
-                                <textarea name="direccion" rows="3" class="input-moderno resize-none" 
-                                          placeholder="Calle, número, colonia, ciudad...">{{ old('direccion', Auth::user()->direccion) }}</textarea>
+                                <textarea name="direccion" 
+                                          id="direccion"
+                                          rows="3" 
+                                          class="input-moderno resize-none" 
+                                          placeholder="Calle, número, colonia, ciudad..."
+                                          maxlength="500">{{ old('direccion', Auth::user()->direccion) }}</textarea>
+                                <div class="text-gray-500 text-xs mt-1 flex justify-end">
+                                    <span id="direccionCount">0</span>/500 caracteres
+                                </div>
                             </div>
                         </div>
                         
                         <div class="mt-6 flex justify-end">
-                            <button type="submit" class="btn-primary">
+                            <button type="submit" class="btn-primary" id="btnActualizar">
                                 <i class="fas fa-save"></i>
                                 Actualizar información
                             </button>
@@ -396,14 +503,14 @@
                     </form>
                 </div>
 
-                <!-- Cambiar contraseña -->
+                <!-- Cambiar contraseña con validaciones -->
                 <div class="mb-10 animate-slide-up delay-2">
                     <h2 class="section-title flex items-center gap-2">
                         <i class="fas fa-lock text-orange-500"></i>
                         Cambiar contraseña
                     </h2>
                     
-                    <form action="{{ route('cliente.perfil.password') }}" method="POST">
+                    <form action="{{ route('cliente.perfil.password') }}" method="POST" id="passwordForm">
                         @csrf
                         @method('PUT')
                         
@@ -413,8 +520,12 @@
                                     <i class="fas fa-key mr-2 text-orange-500"></i>
                                     Contraseña actual
                                 </label>
-                                <input type="password" name="current_password" 
-                                       class="input-moderno" placeholder="••••••••" required>
+                                <input type="password" 
+                                       name="current_password" 
+                                       id="current_password"
+                                       class="input-moderno" 
+                                       placeholder="••••••••" 
+                                       required>
                             </div>
                             
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -423,8 +534,19 @@
                                         <i class="fas fa-lock mr-2 text-orange-500"></i>
                                         Nueva contraseña
                                     </label>
-                                    <input type="password" name="new_password" 
-                                           class="input-moderno" placeholder="Mínimo 8 caracteres" required>
+                                    <input type="password" 
+                                           name="new_password" 
+                                           id="new_password"
+                                           class="input-moderno" 
+                                           placeholder="Mínimo 8 caracteres" 
+                                           required>
+                                    <div class="password-strength">
+                                        <div class="password-strength-bar" id="strengthBar"></div>
+                                    </div>
+                                    <div class="strength-text" id="strengthText"></div>
+                                    <div class="invalid-feedback" id="passwordFeedback" style="display: none;">
+                                        <i class="fas fa-exclamation-circle"></i> La contraseña debe tener al menos 8 caracteres
+                                    </div>
                                 </div>
                                 
                                 <div>
@@ -432,19 +554,29 @@
                                         <i class="fas fa-lock mr-2 text-orange-500"></i>
                                         Confirmar contraseña
                                     </label>
-                                    <input type="password" name="new_password_confirmation" 
-                                           class="input-moderno" placeholder="Repite la contraseña" required>
+                                    <input type="password" 
+                                           name="new_password_confirmation" 
+                                           id="password_confirmation"
+                                           class="input-moderno" 
+                                           placeholder="Repite la contraseña" 
+                                           required>
+                                    <div class="valid-feedback" id="matchFeedback" style="display: none;">
+                                        <i class="fas fa-check-circle"></i> Las contraseñas coinciden
+                                    </div>
+                                    <div class="invalid-feedback" id="matchFeedbackError" style="display: none;">
+                                        <i class="fas fa-exclamation-circle"></i> Las contraseñas no coinciden
+                                    </div>
                                 </div>
                             </div>
                             
                             <div class="text-sm text-gray-500 flex items-center gap-2">
                                 <i class="fas fa-info-circle text-orange-500"></i>
-                                La contraseña debe tener al menos 8 caracteres
+                                Requisitos: mínimo 8 caracteres, al menos una mayúscula, una minúscula y un número
                             </div>
                         </div>
                         
                         <div class="mt-6 flex justify-end">
-                            <button type="submit" class="btn-secondary">
+                            <button type="submit" class="btn-secondary" id="btnCambiarPassword">
                                 <i class="fas fa-exchange-alt"></i>
                                 Cambiar contraseña
                             </button>
@@ -452,7 +584,7 @@
                     </form>
                 </div>
 
-                <!-- Últimos pedidos -->
+                <!-- Últimos pedidos (mantén igual) -->
                 <div class="animate-slide-up delay-3">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="section-title flex items-center gap-2">
@@ -516,4 +648,202 @@
         </div>
     </div>
 </div>
+
+<script>
+// Validación de teléfono - Solo números
+const telefonoInput = document.getElementById('telefono');
+if (telefonoInput) {
+    telefonoInput.addEventListener('input', function(e) {
+        // Eliminar cualquier caracter que no sea número
+        this.value = this.value.replace(/[^0-9]/g, '');
+        
+        const validFeedback = this.parentElement.querySelector('.valid-feedback');
+        const invalidFeedback = this.parentElement.querySelector('.invalid-feedback');
+        
+        if (this.value.length > 0) {
+            this.classList.add('is-valid');
+            this.classList.remove('is-invalid');
+            if (validFeedback) validFeedback.style.display = 'flex';
+            if (invalidFeedback) invalidFeedback.style.display = 'none';
+        } else if (this.value.length === 0 && this.value !== '') {
+            this.classList.remove('is-valid');
+            this.classList.remove('is-invalid');
+            if (validFeedback) validFeedback.style.display = 'none';
+            if (invalidFeedback) invalidFeedback.style.display = 'none';
+        }
+    });
+}
+
+// Contador de caracteres para dirección
+const direccionTextarea = document.getElementById('direccion');
+const direccionCount = document.getElementById('direccionCount');
+if (direccionTextarea && direccionCount) {
+    function updateDireccionCount() {
+        const count = direccionTextarea.value.length;
+        direccionCount.textContent = count;
+        
+        if (count > 500) {
+            direccionTextarea.classList.add('is-invalid');
+            direccionTextarea.classList.remove('is-valid');
+        } else if (count > 0) {
+            direccionTextarea.classList.add('is-valid');
+            direccionTextarea.classList.remove('is-invalid');
+        } else {
+            direccionTextarea.classList.remove('is-valid', 'is-invalid');
+        }
+    }
+    
+    direccionTextarea.addEventListener('input', updateDireccionCount);
+    updateDireccionCount();
+}
+
+// Validación de fortaleza de contraseña
+const newPassword = document.getElementById('new_password');
+const strengthBar = document.getElementById('strengthBar');
+const strengthText = document.getElementById('strengthText');
+
+function checkPasswordStrength(password) {
+    let strength = 0;
+    
+    // Mínimo 8 caracteres
+    if (password.length >= 8) strength++;
+    // Tiene mayúsculas
+    if (password.match(/[A-Z]/)) strength++;
+    // Tiene minúsculas
+    if (password.match(/[a-z]/)) strength++;
+    // Tiene números
+    if (password.match(/[0-9]/)) strength++;
+    // Tiene caracteres especiales
+    if (password.match(/[^A-Za-z0-9]/)) strength++;
+    
+    return strength;
+}
+
+function updatePasswordStrength() {
+    const password = newPassword.value;
+    const strength = checkPasswordStrength(password);
+    const passwordFeedback = document.getElementById('passwordFeedback');
+    
+    if (password.length === 0) {
+        strengthBar.className = 'password-strength-bar';
+        strengthText.textContent = '';
+        strengthText.className = 'strength-text';
+        newPassword.classList.remove('is-valid', 'is-invalid');
+        if (passwordFeedback) passwordFeedback.style.display = 'none';
+        return;
+    }
+    
+    if (password.length < 8) {
+        strengthBar.className = 'password-strength-bar strength-weak';
+        strengthText.textContent = '❌ Demasiado corta - Mínimo 8 caracteres';
+        strengthText.className = 'strength-text strength-text-weak';
+        newPassword.classList.add('is-invalid');
+        newPassword.classList.remove('is-valid');
+        if (passwordFeedback) passwordFeedback.style.display = 'flex';
+        return;
+    }
+    
+    if (passwordFeedback) passwordFeedback.style.display = 'none';
+    
+    if (strength <= 2) {
+        strengthBar.className = 'password-strength-bar strength-weak';
+        strengthText.textContent = '⚠️ Débil - Añade mayúsculas y números';
+        strengthText.className = 'strength-text strength-text-weak';
+        newPassword.classList.add('is-invalid');
+        newPassword.classList.remove('is-valid');
+    } else if (strength <= 3) {
+        strengthBar.className = 'password-strength-bar strength-medium';
+        strengthText.textContent = '🟡 Media - Buena, pero puede mejorar';
+        strengthText.className = 'strength-text strength-text-medium';
+        newPassword.classList.add('is-valid');
+        newPassword.classList.remove('is-invalid');
+    } else if (strength <= 4) {
+        strengthBar.className = 'password-strength-bar strength-strong';
+        strengthText.textContent = '🟢 Fuerte - Muy buena contraseña';
+        strengthText.className = 'strength-text strength-text-strong';
+        newPassword.classList.add('is-valid');
+        newPassword.classList.remove('is-invalid');
+    } else {
+        strengthBar.className = 'password-strength-bar strength-very-strong';
+        strengthText.textContent = '💪 Muy fuerte - Excelente contraseña';
+        strengthText.className = 'strength-text strength-text-very-strong';
+        newPassword.classList.add('is-valid');
+        newPassword.classList.remove('is-invalid');
+    }
+}
+
+if (newPassword) {
+    newPassword.addEventListener('input', updatePasswordStrength);
+}
+
+// Validación de coincidencia de contraseñas
+const passwordConfirm = document.getElementById('password_confirmation');
+const matchFeedback = document.getElementById('matchFeedback');
+const matchFeedbackError = document.getElementById('matchFeedbackError');
+
+function checkPasswordMatch() {
+    const password = newPassword ? newPassword.value : '';
+    const confirm = passwordConfirm ? passwordConfirm.value : '';
+    
+    if (confirm.length === 0) {
+        if (matchFeedback) matchFeedback.style.display = 'none';
+        if (matchFeedbackError) matchFeedbackError.style.display = 'none';
+        if (passwordConfirm) passwordConfirm.classList.remove('is-valid', 'is-invalid');
+        return;
+    }
+    
+    if (password === confirm && password.length >= 8) {
+        if (matchFeedback) matchFeedback.style.display = 'flex';
+        if (matchFeedbackError) matchFeedbackError.style.display = 'none';
+        if (passwordConfirm) {
+            passwordConfirm.classList.add('is-valid');
+            passwordConfirm.classList.remove('is-invalid');
+        }
+    } else if (password === confirm && password.length < 8) {
+        if (matchFeedback) matchFeedback.style.display = 'none';
+        if (matchFeedbackError) matchFeedbackError.style.display = 'flex';
+        if (passwordConfirm) {
+            passwordConfirm.classList.add('is-invalid');
+            passwordConfirm.classList.remove('is-valid');
+        }
+    } else {
+        if (matchFeedback) matchFeedback.style.display = 'none';
+        if (matchFeedbackError) matchFeedbackError.style.display = 'flex';
+        if (passwordConfirm) {
+            passwordConfirm.classList.add('is-invalid');
+            passwordConfirm.classList.remove('is-valid');
+        }
+    }
+}
+
+if (passwordConfirm) {
+    passwordConfirm.addEventListener('input', checkPasswordMatch);
+}
+if (newPassword) {
+    newPassword.addEventListener('input', checkPasswordMatch);
+}
+
+// Validación antes de enviar el formulario de contraseña
+const passwordForm = document.getElementById('passwordForm');
+if (passwordForm) {
+    passwordForm.addEventListener('submit', function(e) {
+        const password = newPassword ? newPassword.value : '';
+        const confirm = passwordConfirm ? passwordConfirm.value : '';
+        
+        if (password.length < 8) {
+            e.preventDefault();
+            alert('La contraseña debe tener al menos 8 caracteres');
+            newPassword.focus();
+            return false;
+        }
+        
+        if (password !== confirm) {
+            e.preventDefault();
+            alert('Las contraseñas no coinciden');
+            passwordConfirm.focus();
+            return false;
+        }
+    });
+}
+</script>
 @endsection

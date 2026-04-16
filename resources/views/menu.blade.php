@@ -15,7 +15,7 @@
             </p>
         </div>
 
-        <!-- Categorías como pestañas -->
+        <!-- Categorías -->
         <div class="flex flex-wrap justify-center gap-3 mb-12">
             <a href="{{ route('menu') }}" 
                class="px-6 py-3 {{ !request()->route('categoria') ? 'bg-gradient-to-r from-orange-500 to-pink-500 text-white' : 'bg-gray-800 text-gray-300 hover:bg-gray-700' }} rounded-full font-semibold transition-all duration-300">
@@ -45,22 +45,26 @@
                                 </div>
                             @endif
                         </div>
-                        <div class="p-6">
-                            <div class="flex justify-between items-start mb-3">
-                                <h3 class="text-xl font-bold text-white">{{ $producto->nombre }}</h3>
-                                <span class="text-orange-500 font-bold text-xl">${{ number_format($producto->precio, 2) }}</span>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-4 line-clamp-2">{{ $producto->descripcion }}</p>
-                            <div class="flex justify-between items-center">
-                                <span class="text-sm text-gray-500">{{ $producto->categoria->nombre }}</span>
-                                <button onclick="agregarAlCarrito({{ $producto->id }})" 
-                                        class="flex items-center gap-2 text-orange-500 hover:text-orange-400 transition group">
-                                    <i class="fas fa-shopping-cart group-hover:scale-110 transition"></i>
-                                    <span>Agregar</span>
-                                </button>
-                            </div>
-                        </div>
                     </a>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold text-white">
+                                <a href="{{ route('producto.detalle', $producto->id) }}" class="hover:text-orange-500 transition">
+                                    {{ $producto->nombre }}
+                                </a>
+                            </h3>
+                            <span class="text-orange-500 font-bold text-xl">${{ number_format($producto->precio, 2) }}</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">{{ $producto->descripcion }}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">{{ $producto->categoria->nombre }}</span>
+                            <button onclick="agregarAlCarritoGlobal({{ $producto->id }}, '{{ addslashes($producto->nombre) }}', {{ $producto->precio }}, this)" 
+                                    class="flex items-center gap-2 bg-gradient-to-r from-orange-500 to-pink-500 text-white px-4 py-2 rounded-full hover:scale-105 transition-all duration-300">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Agregar</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             @empty
                 <div class="col-span-full text-center py-20">
@@ -106,20 +110,4 @@
         100% { left: 150%; }
     }
 </style>
-
-@push('scripts')
-<script>
-    function agregarAlCarrito(productoId) {
-        // Mostrar notificación
-        const toast = document.createElement('div');
-        toast.className = 'fixed bottom-4 right-4 bg-gradient-to-r from-orange-500 to-pink-500 text-white px-6 py-3 rounded-xl shadow-lg z-50 animate-slide-up';
-        toast.innerHTML = '✅ Producto agregado al carrito';
-        document.body.appendChild(toast);
-        
-        setTimeout(() => {
-            toast.remove();
-        }, 3000);
-    }
-</script>
-@endpush
 @endsection

@@ -1,4 +1,4 @@
-
+@extends('layouts.admin')
 
 @section('content')
 <div class="flex justify-between items-end mb-8">

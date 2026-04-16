@@ -38,14 +38,25 @@ class ProductoController extends Controller
      */
     public function store(Request $request)
     {
+        // Validación completa con nombre único y código único
         $validated = $request->validate([
-            'nombre' => 'required|max:255',
-            'precio' => 'required|numeric',
-            'stock' => 'required|integer',
-            'categoria' => 'required'
+            'nombre' => 'required|max:255|unique:productos,nombre',
+            'precio' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:0',
+            'categoria' => 'required',
+            'codigo' => 'nullable|unique:productos,codigo',
+            'descripcion' => 'nullable|string'
         ]);
 
-        // Lógica de tu código: asignar emoji si no hay imagen
+        // Generar código único automáticamente si no se proporcionó
+        if (empty($request->codigo)) {
+            do {
+                $codigo = 'PROD-' . str_pad(rand(1, 9999), 4, '0', STR_PAD_LEFT);
+            } while (Producto::where('codigo', $codigo)->exists());
+            $validated['codigo'] = $codigo;
+        }
+
+        // Crear el producto
         $producto = new Producto($validated);
         $producto->descripcion = $request->descripcion ?? 'Sin descripción';
         $producto->imagen = $this->getEmojiByCategory($request->categoria);

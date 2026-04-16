@@ -33,13 +33,14 @@ class UsuarioController extends Controller
      */
     public function store(Request $request)
     {
+        // Validación completa
         $request->validate([
             'name' => 'required|max:100',
-            'email' => 'required|email|unique:users',
+            'email' => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',
             'role' => 'required|exists:roles,id',
-            'telefono' => 'nullable|max:20',
-            'direccion' => 'nullable',
+            'telefono' => 'nullable|max:20|regex:/^[0-9+\-\s]+$/',
+            'direccion' => 'nullable|string|max:500',
         ]);
 
         User::create([
@@ -81,12 +82,13 @@ class UsuarioController extends Controller
     {
         $usuario = User::findOrFail($id);
 
+        // Validación con unique que ignora el usuario actual
         $request->validate([
             'name' => 'required|max:100',
-            'email' => 'required|email|unique:users,email,' . $id,
+            'email' => 'required|email|unique:users,email,' . $id, // ✅ Validación que pediste
             'role' => 'required|exists:roles,id',
-            'telefono' => 'nullable|max:20',
-            'direccion' => 'nullable',
+            'telefono' => 'nullable|max:20|regex:/^[0-9+\-\s]+$/',
+            'direccion' => 'nullable|string|max:500',
         ]);
 
         $data = [
@@ -97,8 +99,11 @@ class UsuarioController extends Controller
             'direccion' => $request->direccion,
         ];
 
+        // Si se proporciona nueva contraseña, la actualiza
         if ($request->filled('password')) {
-            $request->validate(['password' => 'min:8|confirmed']);
+            $request->validate([
+                'password' => 'min:8|confirmed'
+            ]);
             $data['password'] = Hash::make($request->password);
         }
 
@@ -120,9 +125,14 @@ class UsuarioController extends Controller
             return back()->with('error', 'No puedes eliminar tu propio usuario');
         }
 
-        // Verificar si tiene pedidos asociados
+        // Verificar si tiene pedidos asociados (relación existe en tu modelo)
         if ($usuario->pedidos()->count() > 0) {
             return back()->with('error', 'No se puede eliminar porque tiene pedidos asociados');
+        }
+
+        // Verificar si tiene carrito asociado
+        if ($usuario->carrito) {
+            $usuario->carrito()->delete();
         }
 
         $usuario->delete();
@@ -141,6 +151,11 @@ class UsuarioController extends Controller
         $request->validate([
             'role' => 'required|exists:roles,id',
         ]);
+
+        // No permitir cambiar el rol del propio usuario a uno inferior (opcional)
+        if ($usuario->id == auth()->id()) {
+            return response()->json(['error' => 'No puedes cambiar tu propio rol'], 403);
+        }
 
         $usuario->update(['role' => $request->role]);
 

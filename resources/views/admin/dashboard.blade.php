@@ -1,4 +1,17 @@
-@extends('layouts.app')
+@extends('layouts.admin')
+
+<?php
+// VERIFICAR QUE HAYA SESIÓN ACTIVA - SI NO, REDIRIGIR AL LOGIN
+if (!auth()->check()) {
+    header('Location: ' . url('/login'));
+    exit();
+}
+
+// FORZAR NO CACHÉ - EVITA VER DASHBOARD DESPUÉS DE CERRAR SESIÓN
+header("Cache-Control: no-cache, no-store, must-revalidate, max-age=0");
+header("Pragma: no-cache");
+header("Expires: 0");
+?>
 
 @section('title', 'Panel de Administración')
 
@@ -254,6 +267,21 @@
         border-top-right-radius: 16px;
         border-bottom-right-radius: 16px;
     }
+    
+    .text-gradient {
+        background: linear-gradient(135deg, #ff8c00, #ff0080);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .animation-delay-2000 {
+        animation-delay: 2s;
+    }
+    
+    .animation-delay-4000 {
+        animation-delay: 4s;
+    }
 </style>
 
 <!-- Fondo con partículas y gradiente -->
@@ -276,7 +304,7 @@
 <div class="relative z-10 min-h-screen pt-20 pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <!-- HEADER CON BIENVENIDA - MÁS GRANDE Y LLAMATIVO -->
+        <!-- HEADER CON BIENVENIDA -->
         <div class="mb-10 animate-slide-up">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                 <div>
@@ -306,7 +334,7 @@
             </div>
         </div>
 
-        <!-- KPI CARDS - GRANDES Y LLAMATIVAS -->
+        <!-- KPI CARDS -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
             <!-- Ventas hoy -->
             <div class="stat-card stat-card-accent p-8 animate-slide-up delay-1">
@@ -588,7 +616,7 @@
             @endif
         </div>
 
-        <!-- ACCIONES RÁPIDAS - MÁS GRANDES Y LLAMATIVAS -->
+        <!-- ACCIONES RÁPIDAS -->
         <div class="mb-10">
             <h2 class="section-title text-2xl flex items-center gap-3 mb-8">
                 <i class="fas fa-bolt text-orange-500 text-2xl"></i>
@@ -596,7 +624,6 @@
             </h2>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Gestión de productos -->
                 <div class="action-card p-8 animate-slide-up delay-4">
                     <div class="flex items-center justify-between mb-6">
                         <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-pink-500 rounded-xl flex items-center justify-center text-white text-3xl">
@@ -618,7 +645,6 @@
                     </div>
                 </div>
                 
-                <!-- Categorías -->
                 <div class="action-card p-8 animate-slide-up delay-4">
                     <div class="flex items-center justify-between mb-6">
                         <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-pink-500 rounded-xl flex items-center justify-center text-white text-3xl">
@@ -640,7 +666,6 @@
                     </div>
                 </div>
                 
-                <!-- Proveedores -->
                 <div class="action-card p-8 animate-slide-up delay-4">
                     <div class="flex items-center justify-between mb-6">
                         <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-pink-500 rounded-xl flex items-center justify-center text-white text-3xl">
@@ -662,7 +687,6 @@
                     </div>
                 </div>
                 
-                <!-- Usuarios -->
                 <div class="action-card p-8 animate-slide-up delay-4">
                     <div class="flex items-center justify-between mb-6">
                         <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-pink-500 rounded-xl flex items-center justify-center text-white text-3xl">
@@ -720,7 +744,6 @@
             @endif
         </div>
         @else
-        <!-- Mensaje cuando todo está bien -->
         <div class="bg-green-500/10 backdrop-blur-md border border-green-500/30 rounded-2xl p-6 flex items-center gap-5 animate-slide-up delay-5">
             <div class="w-14 h-14 bg-green-500/20 rounded-full flex items-center justify-center text-green-500 text-3xl">
                 ✅
@@ -734,10 +757,8 @@
     </div>
 </div>
 
-<!-- Script para animaciones de contadores (opcional) -->
 @push('scripts')
 <script>
-    // Animación para contadores (si quieres que los números cambien)
     document.addEventListener('DOMContentLoaded', function() {
         const counters = document.querySelectorAll('.stat-value');
         counters.forEach(counter => {
@@ -763,21 +784,4 @@
     });
 </script>
 @endpush
-
-<style>
-    .text-gradient {
-        background: linear-gradient(135deg, #ff8c00, #ff0080);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-    
-    .animation-delay-2000 {
-        animation-delay: 2s;
-    }
-    
-    .animation-delay-4000 {
-        animation-delay: 4s;
-    }
-</style>
 @endsection

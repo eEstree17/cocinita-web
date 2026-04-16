@@ -3,38 +3,24 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
     public function up(): void
     {
         Schema::table('productos', function (Blueprint $table) {
-            // Primero, verificar qué columnas existen
-            $columns = DB::select('DESCRIBE productos');
-            $columnNames = array_column($columns, 'Field');
-            
-            // Buscar una columna después de la cual insertar
-            $afterColumn = 'id'; // Por defecto después de id
-            
-            if (in_array('nombre', $columnNames)) {
-                $afterColumn = 'nombre';
-            } elseif (in_array('descripcion', $columnNames)) {
-                $afterColumn = 'descripcion';
-            }
-            
-            // Agregar columnas si no existen
+            // Agregar columnas si no existen (Schema::hasColumn funciona en SQLite)
             if (!Schema::hasColumn('productos', 'stock')) {
-                $table->integer('stock')->default(0)->after($afterColumn);
+                $table->integer('stock')->default(0);
             }
             if (!Schema::hasColumn('productos', 'stock_minimo')) {
-                $table->integer('stock_minimo')->default(5)->after('stock');
+                $table->integer('stock_minimo')->default(5);
             }
             if (!Schema::hasColumn('productos', 'disponible')) {
-                $table->boolean('disponible')->default(true)->after('stock_minimo');
+                $table->boolean('disponible')->default(true);
             }
             if (!Schema::hasColumn('productos', 'destacado')) {
-                $table->boolean('destacado')->default(false)->after('disponible');
+                $table->boolean('destacado')->default(false);
             }
         });
     }

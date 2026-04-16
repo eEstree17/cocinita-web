@@ -3,6 +3,25 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\SocialController;
+use App\Http\Controllers\ContactoController;
+
+Route::post('/contacto/enviar', [ContactoController::class, 'enviar'])->name('contacto.enviar');
+
+/*
+|--------------------------------------------------------------------------
+| Autenticación Social - CON MIDDLEWARE GUEST
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['guest'])->group(function () {
+    // Rutas para Google
+    Route::get('/auth/google', [SocialController::class, 'redirectToGoogle'])->name('auth.google');
+    Route::get('/auth/google/callback', [SocialController::class, 'handleGoogleCallback']);
+    
+    // Rutas para Facebook
+    Route::get('/auth/facebook', [SocialController::class, 'redirectToFacebook'])->name('auth.facebook');
+    Route::get('/auth/facebook/callback', [SocialController::class, 'handleFacebookCallback']);
+});
 
 /*
 |--------------------------------------------------------------------------
@@ -24,24 +43,120 @@ Route::get('/producto/{id}', [App\Http\Controllers\ProductoController::class, 's
 Route::view('/nosotros', 'nosotros')->name('nosotros');
 Route::view('/contacto', 'contacto')->name('contacto');
 
+// Términos y condiciones
+Route::view('/terminos', 'terminos')->name('terminos');
+Route::view('/privacidad', 'privacidad')->name('privacidad');
+
 /*
 |--------------------------------------------------------------------------
-| Autenticación
+| Autenticación - CON MIDDLEWARE GUEST
 |--------------------------------------------------------------------------
 */
-Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [LoginController::class, 'login']);
+Route::middleware(['guest', 'prevent.back'])->group(function () {
+    Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [LoginController::class, 'login']);
+    
+    Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
+    Route::post('/register', [RegisterController::class, 'register']);
+});
+
+// =============================================
+// RUTAS DE LOGOUT
+// =============================================
+
+// Ruta de logout normal (POST)
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
-Route::post('/register', [RegisterController::class, 'register']);
+// Ruta para forzar cierre de sesión (para el botón atrás y seguridad)
+Route::post('/logout-force', function () {
+    if (Auth::check()) {
+        Auth::logout();
+        session()->invalidate();
+        session()->regenerateToken();
+        session()->flush();
+    }
+    return response()->json(['success' => true]);
+})->name('logout.force');
+
+// Ruta para logout automático al cerrar pestaña
+Route::post('/logout-beacon', function () {
+    if (Auth::check()) {
+        Auth::logout();
+        session()->invalidate();
+        session()->regenerateToken();
+        session()->flush();
+    }
+    return response('', 200);
+})->name('logout.beacon');
+
+// Ruta GET de logout por si acaso (con protección)
+Route::get('/logout', function () {
+    Auth::logout();
+    session()->invalidate();
+    session()->regenerateToken();
+    session()->flush();
+    
+    return redirect('/login')->withHeaders([
+        'Cache-Control' => 'no-cache, no-store, must-revalidate, private',
+        'Pragma' => 'no-cache',
+        'Expires' => '0'
+    ]);
+})->name('logout.get')->middleware('auth');
+
+// =============================================
+// RUTAS DE VERIFICACIÓN Y ERRORES
+// =============================================
+
+// Ruta para verificar autenticación (para el botón atrás)
+Route::get('/check-auth', function () {
+    return response()->json(['authenticated' => Auth::check()]);
+})->name('check.auth');
+
+// Ruta para obtener usuario actual (para el navbar dinámico)
+Route::get('/api/user', function () {
+    if (Auth::check()) {
+        $user = Auth::user();
+        return response()->json([
+            'authenticated' => true,
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'rol_id' => $user->rol_id ?? $user->role ?? 3
+            ]
+        ]);
+    }
+    return response()->json(['authenticated' => false, 'user' => null]);
+})->name('api.user');
+
+// Ruta para error de sesión expirada
+Route::get('/error-session', function () {
+    return view('errors.419');
+})->name('error.session');
+
+// Redirección por defecto después de login según rol
+Route::get('/redirect', function () {
+    $user = Auth::user();
+    if (!$user) {
+        return redirect()->route('login');
+    }
+    
+    switch ($user->rol_id ?? $user->role ?? 3) {
+        case 1:
+            return redirect()->route('admin.dashboard');
+        case 2:
+            return redirect()->route('empleado.dashboard');
+        default:
+            return redirect()->route('cliente.dashboard');
+    }
+})->name('redirect');
 
 /*
 |--------------------------------------------------------------------------
 | Rutas para CLIENTES (autenticados)
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth'])->prefix('cliente')->name('cliente.')->group(function () {
+Route::middleware(['auth', 'prevent.back'])->prefix('cliente')->name('cliente.')->group(function () {
     // Dashboard
     Route::get('/dashboard', [App\Http\Controllers\Cliente\DashboardController::class, 'index'])->name('dashboard');
     
@@ -51,11 +166,12 @@ Route::middleware(['auth'])->prefix('cliente')->name('cliente.')->group(function
     Route::put('/perfil/password', [App\Http\Controllers\Cliente\PerfilController::class, 'updatePassword'])->name('perfil.password');
     
     // Carrito
-    Route::get('/carrito', [App\Http\Controllers\Cliente\CarritoController::class, 'index'])->name('carrito');
+    Route::get('/carrito', [App\Http\Controllers\Cliente\CarritoController::class, 'index'])->name('carrito.index');
     Route::post('/carrito/agregar/{producto}', [App\Http\Controllers\Cliente\CarritoController::class, 'agregar'])->name('carrito.agregar');
     Route::put('/carrito/actualizar/{item}', [App\Http\Controllers\Cliente\CarritoController::class, 'actualizar'])->name('carrito.actualizar');
     Route::delete('/carrito/eliminar/{item}', [App\Http\Controllers\Cliente\CarritoController::class, 'eliminar'])->name('carrito.eliminar');
     Route::post('/carrito/checkout', [App\Http\Controllers\Cliente\CarritoController::class, 'checkout'])->name('carrito.checkout');
+    Route::get('/carrito/totales', [App\Http\Controllers\Cliente\CarritoController::class, 'getTotales'])->name('carrito.totales');
     
     // Pedidos del cliente
     Route::get('/pedidos', [App\Http\Controllers\Cliente\PedidoController::class, 'index'])->name('pedidos');
@@ -69,7 +185,7 @@ Route::middleware(['auth'])->prefix('cliente')->name('cliente.')->group(function
 | Rutas para EMPLEADOS (meseros)
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'empleado'])->prefix('empleado')->name('empleado.')->group(function () {
+Route::middleware(['auth', 'empleado', 'prevent.back'])->prefix('empleado')->name('empleado.')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\Empleado\DashboardController::class, 'index'])->name('dashboard');
     
     // Mesas
@@ -93,7 +209,7 @@ Route::middleware(['auth', 'empleado'])->prefix('empleado')->name('empleado.')->
 | Rutas para ADMIN
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'admin', 'prevent.back'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
     
     // Productos CRUD
@@ -110,18 +226,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('usuarios', App\Http\Controllers\Admin\UsuarioController::class);
     Route::post('/usuarios/{usuario}/rol', [App\Http\Controllers\Admin\UsuarioController::class, 'cambiarRol'])->name('usuarios.rol');
     
-    // =============================================
-    // MÓDULO DE ÓRDENES (NUEVO)
-    // =============================================
+    // MÓDULO DE ÓRDENES
     Route::get('/ordenes', [App\Http\Controllers\Admin\OrdenController::class, 'index'])->name('ordenes');
     Route::get('/ordenes/{orden}', [App\Http\Controllers\Admin\OrdenController::class, 'show'])->name('ordenes.show');
     Route::post('/ordenes/{orden}/estado', [App\Http\Controllers\Admin\OrdenController::class, 'cambiarEstado'])->name('ordenes.estado');
     Route::get('/ordenes/estadisticas/data', [App\Http\Controllers\Admin\OrdenController::class, 'estadisticas'])->name('ordenes.estadisticas');
     
-    // =============================================
-    // ALIAS PARA COMPATIBILIDAD CON EL DASHBOARD
-    // =============================================
-    // Estas rutas redirigen al mismo controlador de órdenes
+    // ALIAS PARA COMPATIBILIDAD
     Route::get('/pedidos', [App\Http\Controllers\Admin\OrdenController::class, 'index'])->name('pedidos');
     Route::get('/pedidos/{pedido}', [App\Http\Controllers\Admin\OrdenController::class, 'show'])->name('pedidos.show');
     Route::post('/pedidos/{pedido}/estado', [App\Http\Controllers\Admin\OrdenController::class, 'cambiarEstado'])->name('pedidos.estado');

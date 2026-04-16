@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.empleado')
 
 @section('title', 'Preparación en Cocina')
 
@@ -175,6 +175,13 @@
         color: white;
         font-weight: 600;
     }
+    
+    .glass-card {
+        background: rgba(17, 24, 39, 0.5);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,140,0,0.2);
+        border-radius: 28px;
+    }
 </style>
 
 <!-- Formas flotantes de fondo -->
@@ -237,14 +244,36 @@
                         @endif
                     </div>
                     
-                    <!-- Tiempo transcurrido -->
+                    <!-- Tiempo transcurrido - CORREGIDO -->
                     @php
-                        $minutos = now()->diffInMinutes($pedido->created_at);
+                        try {
+                            $creado = \Carbon\Carbon::parse($pedido->created_at);
+                            $ahora = \Carbon\Carbon::now();
+                            
+                            // Asegurar que la fecha no sea futura
+                            if ($creado->gt($ahora)) {
+                                $creado = $ahora;
+                            }
+                            
+                            $minutos = $creado->diffInMinutes($ahora);
+                            $minutos = max(0, (int) $minutos); // No permitir negativos ni decimales
+                            
+                            if ($minutos < 60) {
+                                $tiempoTexto = $minutos . ' min';
+                            } else {
+                                $horas = floor($minutos / 60);
+                                $minsRestantes = $minutos % 60;
+                                $tiempoTexto = $horas . ' h ' . $minsRestantes . ' min';
+                            }
+                        } catch (\Exception $e) {
+                            $tiempoTexto = '0 min';
+                            $minutos = 0;
+                        }
                     @endphp
                     <span class="badge-tiempo 
                         {{ $minutos < 10 ? 'badge-tiempo-normal' : ($minutos < 20 ? 'badge-tiempo-urgente' : 'badge-tiempo-muyurgente') }}">
                         <i class="fas fa-hourglass-{{ $minutos < 10 ? 'half' : ($minutos < 20 ? 'start' : 'end') }}"></i>
-                        {{ $minutos }} min
+                        {{ $tiempoTexto }}
                     </span>
                 </div>
 
@@ -323,7 +352,6 @@
 <script>
     function mostrarToast(mensaje) {
         const toast = document.getElementById('toast');
-        toast.querySelector('span')?.remove();
         toast.innerHTML = '✅ ' + mensaje;
         toast.classList.remove('translate-x-full');
         
@@ -333,10 +361,18 @@
     }
 
     function marcarListo(detalleId) {
+        const boton = event.target.closest('button');
+        if (boton) {
+            boton.disabled = true;
+            boton.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Procesando...';
+        }
+        
         fetch(`/empleado/preparacion/${detalleId}/listo`, {
             method: 'POST',
             headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
             }
         })
         .then(res => res.json())
@@ -345,36 +381,34 @@
                 // Actualizar la UI
                 const producto = document.getElementById(`producto-${detalleId}`);
                 producto.classList.add('listo');
-                const boton = producto.querySelector('button');
-                if (boton) {
-                    boton.outerHTML = '<span class="text-green-500 text-sm"><i class="fas fa-check-circle"></i> Listo</span>';
+                const botonProducto = producto.querySelector('button');
+                if (botonProducto) {
+                    botonProducto.outerHTML = '<span class="text-green-500 text-sm"><i class="fas fa-check-circle"></i> Listo</span>';
                 }
                 
                 mostrarToast('Producto marcado como listo');
                 
-                // Recargar después de 2 segundos para actualizar progreso
+                // Recargar después de 1.5 segundos para actualizar progreso
                 setTimeout(() => {
                     location.reload();
-                }, 2000);
+                }, 1500);
+            } else {
+                mostrarToast(data.message || 'Error al marcar producto');
+                if (boton) {
+                    boton.disabled = false;
+                    boton.innerHTML = '<i class="fas fa-check mr-1"></i> Listo';
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            mostrarToast('Error de conexión. Intenta de nuevo.');
+            if (boton) {
+                boton.disabled = false;
+                boton.innerHTML = '<i class="fas fa-check mr-1"></i> Listo';
             }
         });
     }
 </script>
 @endpush
-
-<style>
-    .glass-card {
-        background: rgba(17, 24, 39, 0.5);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255,140,0,0.2);
-        border-radius: 28px;
-    }
-    
-    .text-gradient {
-        background: linear-gradient(135deg, #ff8c00, #ff0080);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-</style>
 @endsection

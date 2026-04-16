@@ -6,7 +6,7 @@
 <style>
     /* Estilos exclusivos para la página Nosotros */
     .hero-nosotros {
-        background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1502301103665-0b95ccb2a2e4?q=80&w=2070&auto=format&fit=crop');
+        background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://www.unileverfoodsolutions.com.mx/tendencias/de-mexico-para-el-mundo/platillos-mexicanos/top10-platillos/jcr:content/parsys/content-aside-footer/columncontrol_copy/columnctrl_parsys_1/textimage_copy/image.transform/jpeg-optimized/image.1592429867593.jpg');
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
@@ -189,7 +189,7 @@
             <div class="grid grid-cols-2 gap-4">
                 <div class="space-y-4">
                     <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1740&auto=format&fit=crop" class="rounded-2xl h-48 w-full object-cover shadow-xl">
-                    <img src="https://images.unsplash.com/photo-1626082927388-49a097cd2b6d?q=80&w=1740&auto=format&fit=crop" class="rounded-2xl h-64 w-full object-cover shadow-xl">
+                    <img src="https://isu.edu.mx/wp-content/uploads/2020/07/Sopes.jpg" class="rounded-2xl h-64 w-full object-cover shadow-xl">
                 </div>
                 <div class="space-y-4 mt-8">
                     <img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?q=80&w=1780&auto=format&fit=crop" class="rounded-2xl h-64 w-full object-cover shadow-xl">
@@ -209,7 +209,7 @@
             <div class="carrusel-nosotros relative" id="carrusel">
                 <!-- Slides -->
                 <div class="carrusel-slide active">
-                    <img src="https://images.unsplash.com/photo-1590419690008-905895e8fe0d?q=80&w=2070&auto=format&fit=crop" 
+                    <img src="https://patijinich.com/es/wp-content/uploads/sites/3/2017/07/207-chilaquiles-verdes.jpg" 
                          class="w-full h-[500px] object-cover">
                     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-8">
                         <h3 class="text-3xl font-bold text-white">Chilaquiles Verdes</h3>
@@ -227,7 +227,7 @@
                 </div>
                 
                 <div class="carrusel-slide">
-                    <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?q=80&w=2070&auto=format&fit=crop" 
+                    <img src="https://cdn.shopify.com/s/files/1/0428/9937/4229/files/RECETA_-_Enchiladas_de_Mole_IMAGENES_01_480x480.jpg?v=1696963543" 
                          class="w-full h-[500px] object-cover">
                     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-8">
                         <h3 class="text-3xl font-bold text-white">Enchiladas de Mole</h3>
@@ -236,7 +236,7 @@
                 </div>
                 
                 <div class="carrusel-slide">
-                    <img src="https://images.unsplash.com/photo-1613514785940-daed07799d9b?q=80&w=2070&auto=format&fit=crop" 
+                    <img src="https://www.unileverfoodsolutions.com.mx/tendencias/de-mexico-para-el-mundo/platillos-mexicanos/top10-platillos/jcr:content/parsys/content-aside-footer/columncontrol_copy/columnctrl_parsys_2/textimage/image.transform/jpeg-optimized/image.1592429869891.jpg" 
                          class="w-full h-[500px] object-cover">
                     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-8">
                         <h3 class="text-3xl font-bold text-white">Pozole Rojo</h3>
@@ -245,7 +245,7 @@
                 </div>
                 
                 <div class="carrusel-slide">
-                    <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=2070&auto=format&fit=crop" 
+                    <img src="https://i.ytimg.com/vi/BSnyr2gUuvw/sddefault.jpg" 
                          class="w-full h-[500px] object-cover">
                     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-8">
                         <h3 class="text-3xl font-bold text-white">Flan Napolitano</h3>
@@ -336,28 +336,6 @@
                 <div class="text-5xl mb-4">❤️</div>
                 <h3 class="text-white font-bold">Pasión</h3>
                 <p class="text-gray-400 text-sm">Cocinamos con el corazón</p>
-            </div>
-        </div>
-        
-        <!-- VISÍTANOS -->
-        <div class="bg-gradient-to-r from-orange-900/30 to-pink-900/30 rounded-3xl p-10 border border-orange-500/30 text-center">
-            <h2 class="text-3xl font-bold text-white mb-4">¿Quieres conocernos?</h2>
-            <p class="text-gray-300 mb-8 max-w-2xl mx-auto">
-                Te esperamos con los brazos abiertos y la mesa puesta. Ven a disfrutar de la comida que sabe a hogar.
-            </p>
-            <div class="flex flex-wrap gap-4 justify-center">
-                <div class="bg-gray-800/50 px-6 py-3 rounded-xl border border-gray-700">
-                    <i class="fas fa-map-pin text-orange-500 mr-2"></i>
-                    <span class="text-white">Av. Principal #123, Centro</span>
-                </div>
-                <div class="bg-gray-800/50 px-6 py-3 rounded-xl border border-gray-700">
-                    <i class="fas fa-clock text-orange-500 mr-2"></i>
-                    <span class="text-white">Lun-Dom 9:00 - 18:00 hrs</span>
-                </div>
-                <div class="bg-gray-800/50 px-6 py-3 rounded-xl border border-gray-700">
-                    <i class="fas fa-phone text-orange-500 mr-2"></i>
-                    <span class="text-white">555-123-4567</span>
-                </div>
             </div>
         </div>
     </div>

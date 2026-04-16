@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Cocinita Tany'),
 
     /*
     |--------------------------------------------------------------------------
@@ -58,14 +58,19 @@ return [
     |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
+    | ✅ CAMBIADO: Hora de México (Ciudad de México)
+    | Opciones alternativas:
+    | - 'America/Mexico_City' (Ciudad de México)
+    | - 'America/Monterrey' (Monterrey)
+    | - 'America/Guadalajara' (Guadalajara)
+    | - 'America/Tijuana' (Tijuana)
+    | - 'America/Merida' (Mérida)
+    | - 'America/Cancun' (Cancún - UTC-5 sin horario de verano)
     |
-    | Here you may specify the default timezone for your application, which
-    | will be used by the PHP date and date-time functions. The timezone
-    | is set to "UTC" by default as it is suitable for most use cases.
-    |
+    | Lista completa de zonas horarias: https://www.php.net/manual/en/timezones.america.php
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'America/Mexico_City',
 
     /*
     |--------------------------------------------------------------------------
@@ -78,11 +83,11 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => 'es', // ✅ CAMBIADO: Español
 
-    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+    'fallback_locale' => 'es', // ✅ CAMBIADO: Fallback a español
 
-    'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+    'faker_locale' => 'es_MX', // ✅ CAMBIADO: Datos falsos en español mexicano
 
     /*
     |--------------------------------------------------------------------------

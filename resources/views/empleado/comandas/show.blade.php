@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.empleado')
 
 @section('title', 'Detalle de Comanda')
 

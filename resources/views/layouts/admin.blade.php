@@ -18,16 +18,16 @@
             </div>
             
             <nav class="flex-1 p-4 space-y-2">
-                <a href="/admin" class="flex items-center gap-3 p-3 rounded-xl hover:bg-orange-600/10 hover:text-orange-500 transition {{ request()->is('admin') ? 'bg-orange-600 text-white shadow-lg shadow-orange-900/20' : '' }}">
+                <a href="/admin/dashboard" class="flex items-center gap-3 p-3 rounded-xl hover:bg-orange-600/10 hover:text-orange-500 transition {{ request()->is('admin') ? 'bg-orange-600 text-white shadow-lg shadow-orange-900/20' : '' }}">
                     <i class="fas fa-chart-line"></i> Dashboard
                 </a>
                 <a href="/admin/productos" class="flex items-center gap-3 p-3 rounded-xl hover:bg-orange-600/10 hover:text-orange-500 transition {{ request()->is('admin/productos') ? 'bg-orange-600 text-white shadow-lg shadow-orange-900/20' : '' }}">
                     <i class="fas fa-box"></i> Inventario
                 </a>
-                <a href="#" class="flex items-center gap-3 p-3 rounded-xl hover:bg-orange-600/10 hover:text-orange-500 transition">
+                <a href="/admin/usuarios" class="flex items-center gap-3 p-3 rounded-xl hover:bg-orange-600/10 hover:text-orange-500 transition">
                     <i class="fas fa-users"></i> Clientes
                 </a>
-                <a href="#" class="flex items-center gap-3 p-3 rounded-xl hover:bg-orange-600/10 hover:text-orange-500 transition">
+                <a href="/admin/pedidos" class="flex items-center gap-3 p-3 rounded-xl hover:bg-orange-600/10 hover:text-orange-500 transition">
                     <i class="fas fa-shopping-basket"></i> Pedidos
                 </a>
             </nav>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Cocinita Tany | El Sabor del Hogar')
+@section('title', __('Welcome') . ' | Cocinita Tany')
 
 @section('content')
 <style>
@@ -314,6 +314,40 @@
         transform: scale(1.1);
         box-shadow: 0 8px 25px rgba(255,140,0,0.7);
     }
+
+    /* Estilos para la sección de contacto */
+    .contact-card {
+        background: linear-gradient(135deg, rgba(255,140,0,0.1), rgba(255,0,128,0.1));
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        border: 1px solid rgba(255,140,0,0.2);
+        transition: all 0.3s;
+    }
+    .contact-card:hover {
+        border-color: rgba(255,140,0,0.5);
+        box-shadow: 0 10px 40px rgba(255,140,0,0.2);
+    }
+    .map-container {
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        border: 1px solid rgba(255,140,0,0.3);
+        transition: all 0.3s;
+    }
+    .map-container:hover {
+        border-color: #ff8c00;
+        box-shadow: 0 20px 40px rgba(255,140,0,0.2);
+    }
+    .info-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #ff8c00, #ff0080);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
 </style>
 
 <!-- PARTICULAS DE FONDO (Efecto visual) -->
@@ -349,20 +383,20 @@
         <div class="inline-block mb-8 animate-slide-up">
             <span class="px-6 py-3 bg-gradient-to-r from-orange-500/20 to-pink-500/20 rounded-full border border-orange-500/30 text-sm text-orange-400 backdrop-blur-sm inline-flex items-center gap-2 shimmer">
                 <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                🍽️ ¡Nuevo menú de temporada 2026!
+                🍽️ {{ __('New seasonal menu 2026!') }}
             </span>
         </div>
 
         <!-- Título principal con efecto de escritura -->
         <h1 class="text-6xl md:text-8xl font-black text-white mb-6 leading-[1.1]">
-            <span class="block typing-effect mx-auto" style="width: fit-content; animation: typing 3.5s steps(40, end) forwards, blink-caret 0.75s step-end infinite;">El Sabor</span>
-            <span class="text-gradient text-7xl md:text-9xl block mt-4 animate-zoom">del Hogar</span>
+            <span class="block typing-effect mx-auto" style="width: fit-content; animation: typing 3.5s steps(40, end) forwards, blink-caret 0.75s step-end infinite;">{{ __('The Flavor') }}</span>
+            <span class="text-gradient text-9xl md:text-9xl block mt-4 animate-zoom">{{ __('of Home') }}</span>
         </h1>
         
         <!-- Descripción con reveal -->
         <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto reveal-text animate-slide-up" style="animation-delay: 0.3s;">
-            Los únicos y auténticos chilaquiles que te harán sentir en casa. 
-            Comida casera mexicana con 10 años de tradición y el sazón de la abuela.
+            {{ __('The only and authentic chilaquiles that will make you feel at home.') }}<br>
+            {{ __('Homemade Mexican food with 10 years of tradition and grandma\'s seasoning.') }}
         </p>
         
         <!-- Botones de acción con efectos -->
@@ -371,16 +405,16 @@
                class="group relative px-10 py-5 bg-gradient-to-r from-orange-500 to-pink-500 text-white rounded-full font-bold text-lg overflow-hidden glow-btn ripple-effect"
                onclick="event.preventDefault(); document.querySelector('#menu').scrollIntoView({behavior: 'smooth'});">
                 <span class="relative z-10 flex items-center gap-2">
-                    Ver menú completo
+                    {{ __('View full menu') }}
                     <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
                 </span>
             </a>
             
-            <a href="#historia" 
+            <a href="#ubicacion" 
                class="px-10 py-5 border-2 border-orange-500/50 text-orange-500 rounded-full font-bold text-lg hover:bg-orange-500/10 transition-all hover:scale-105 backdrop-blur-sm flex items-center gap-2 group"
-               onclick="event.preventDefault(); document.querySelector('#historia').scrollIntoView({behavior: 'smooth'});">
-                <span>Nuestra Historia</span>
-                <i class="fas fa-heart group-hover:text-pink-500 transition-colors"></i>
+               onclick="event.preventDefault(); document.querySelector('#ubicacion').scrollIntoView({behavior: 'smooth'});">
+                <span>{{ __('Encuentranos') }}</span>
+                <i class="fas fa-map-marker-alt group-hover:text-pink-500 transition-colors"></i>
             </a>
         </div>
 
@@ -388,15 +422,15 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto mt-20">
             <div class="text-center border-glow p-6 rounded-2xl animate-slide-up" style="animation-delay: 0.7s;">
                 <div class="counter-number counter" data-target="10">0</div>
-                <div class="text-sm text-gray-400 mt-2">Años de tradición</div>
+                <div class="text-sm text-gray-400 mt-2">{{ __('Years of tradition') }}</div>
             </div>
             <div class="text-center border-glow p-6 rounded-2xl animate-slide-up" style="animation-delay: 0.9s;">
                 <div class="counter-number counter" data-target="50">0</div>
-                <div class="text-sm text-gray-400 mt-2">Platillos únicos</div>
+                <div class="text-sm text-gray-400 mt-2">{{ __('Unique dishes') }}</div>
             </div>
             <div class="text-center border-glow p-6 rounded-2xl animate-slide-up" style="animation-delay: 1.1s;">
                 <div class="counter-number counter" data-target="15">0</div>
-                <div class="text-sm text-gray-400 mt-2">Años de tradición</div>
+                <div class="text-sm text-gray-400 mt-2">{{ __('Happy customers') }}</div>
             </div>
         </div>
     </div>
@@ -438,12 +472,12 @@
             <div data-aos="fade-right" data-aos-duration="1000">
                 <div class="inline-block mb-6 animate-slide-left">
                     <span class="text-orange-500 font-bold tracking-[0.3em] uppercase text-sm bg-orange-500/10 px-4 py-2 rounded-full">
-                        👨‍🍳 Nuestra esencia
+                        👨‍🍳 {{ __('Our essence') }}
                     </span>
                 </div>
                 
                 <h2 class="text-5xl font-bold text-white mt-6 mb-8 animate-slide-left" style="animation-delay: 0.2s;">
-                    Bienvenidos a<br>
+                    {{ __('Welcome to') }}<br>
                     <span class="text-gradient relative">
                         Cocinita Tany
                         <span class="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-orange-500 to-pink-500 rounded-full shimmer"></span>
@@ -452,10 +486,10 @@
                 
                 <div class="space-y-6 text-gray-400 text-lg leading-relaxed animate-slide-left" style="animation-delay: 0.4s;">
                     <p class="reveal-text">
-                        Somos una fondita de corazón mexicano donde cada platillo se prepara con ingredientes frescos, tradición y mucho cariño.
+                        {{ __('We are a Mexican heart restaurant where every dish is prepared with fresh ingredients, tradition and lots of love.') }}
                     </p>
                     <p class="reveal-text" style="animation-delay: 0.5s;">
-                        Aquí no solo servimos comida, servimos recuerdos. Cada bocado te transportará a la cocina de la abuela.
+                        {{ __('Here we don\'t just serve food, we serve memories. Every bite will transport you to grandma\'s kitchen.') }}
                     </p>
                 </div>
                 
@@ -463,18 +497,18 @@
                 <div class="grid grid-cols-3 gap-4 mt-12">
                     <div class="border-glow p-5 rounded-2xl text-center hover:scale-105 transition card-hover">
                         <div class="text-3xl mb-2 animate-float">🍅</div>
-                        <h4 class="font-bold text-white text-sm">Frescura</h4>
-                        <p class="text-xs text-gray-500 italic">100% natural</p>
+                        <h4 class="font-bold text-white text-sm">{{ __('Freshness') }}</h4>
+                        <p class="text-xs text-gray-500 italic">{{ __('100% natural') }}</p>
                     </div>
                     <div class="border-glow p-5 rounded-2xl text-center hover:scale-105 transition card-hover">
                         <div class="text-3xl mb-2 animate-float" style="animation-delay: 0.5s;">⏰</div>
-                        <h4 class="font-bold text-white text-sm">Horarios</h4>
-                        <p class="text-xs text-gray-500 italic">Lun-Dom 9-18h</p>
+                        <h4 class="font-bold text-white text-sm">{{ __('Hours') }}</h4>
+                        <p class="text-xs text-gray-500 italic">{{ __('Mon-Sun 9am-6pm') }}</p>
                     </div>
                     <div class="border-glow p-5 rounded-2xl text-center hover:scale-105 transition card-hover">
                         <div class="text-3xl mb-2 animate-float" style="animation-delay: 1s;">🚚</div>
-                        <h4 class="font-bold text-white text-sm">Envío</h4>
-                        <p class="text-xs text-gray-500 italic">A domicilio</p>
+                        <h4 class="font-bold text-white text-sm">{{ __('Delivery') }}</h4>
+                        <p class="text-xs text-gray-500 italic">{{ __('Home delivery') }}</p>
                     </div>
                 </div>
             </div>
@@ -503,19 +537,19 @@
         <!-- Header -->
         <div class="text-center mb-16">
             <span class="px-6 py-2 bg-gradient-to-r from-orange-500/10 to-pink-500/10 text-orange-500 rounded-full text-sm font-bold border border-orange-500/20 inline-block mb-6 shimmer">
-                🔥 LO MÁS PEDIDO
+                🔥 {{ __('MOST ORDERED') }}
             </span>
             
             <h2 class="text-5xl font-bold text-white mb-6">
-                Descubre nuestras<br>
+                {{ __('Discover our') }}<br>
                 <span class="text-gradient relative">
-                    especialidades
+                    {{ __('specialties') }}
                     <span class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-orange-500 to-pink-500 rounded-full shimmer"></span>
                 </span>
             </h2>
             
             <p class="text-gray-400 text-lg max-w-2xl mx-auto animate-slide-up">
-                Platillos preparados con ingredientes frescos y el sazón que solo la abuela Tany sabe dar
+                {{ __('Dishes prepared with fresh ingredients and the seasoning that only Grandma Tany knows how to give') }}
             </p>
         </div>
         
@@ -531,7 +565,7 @@
                         
                         <div class="absolute top-4 left-4">
                             <span class="px-3 py-1 bg-gradient-to-r from-orange-500 to-pink-500 text-white text-xs font-bold rounded-full flex items-center gap-1 shimmer">
-                                <i class="fas fa-fire"></i> POPULAR
+                                <i class="fas fa-fire"></i> {{ __('POPULAR') }}
                             </span>
                         </div>
                         
@@ -551,12 +585,12 @@
                         </div>
                         
                         <p class="text-gray-500 text-sm mb-4 line-clamp-2">
-                            {{ $producto->descripcion ?? 'Delicioso platillo tradicional mexicano' }}
+                            {{ $producto->descripcion ?? __('Delicious traditional Mexican dish') }}
                         </p>
                         
                         <div class="flex justify-between items-center pt-4 border-t border-white/5">
                             <div>
-                                <span class="text-xs text-gray-600 block">Desde</span>
+                                <span class="text-xs text-gray-600 block">{{ __('From') }}</span>
                                 <span class="price-tag text-xl">
                                     ${{ number_format($producto->precio, 2) }}
                                 </span>
@@ -565,13 +599,13 @@
                             <div class="flex gap-2">
                                 <button class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-orange-500 hover:bg-orange-500 hover:text-white transition-all hover:scale-110"
                                         onclick="agregarAlCarrito({{ $producto->id }})"
-                                        data-tooltip="Agregar al carrito">
+                                        data-tooltip="{{ __('Add to cart') }}">
                                     <i class="fas fa-shopping-cart"></i>
                                 </button>
                                 
                                 <a href="{{ route('producto.detalle', $producto->id) }}" 
                                    class="w-10 h-10 bg-gradient-to-r from-orange-500 to-pink-500 rounded-full flex items-center justify-center text-white hover:scale-110 transition"
-                                   data-tooltip="Ver detalles">
+                                   data-tooltip="{{ __('View details') }}">
                                     <i class="fas fa-eye"></i>
                                 </a>
                             </div>
@@ -598,7 +632,7 @@
                             <img src="{{ $item['imagen'] }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
                             <div class="absolute top-4 left-4">
                                 <span class="px-3 py-1 bg-gradient-to-r from-orange-500 to-pink-500 text-white text-xs font-bold rounded-full flex items-center gap-1 shimmer">
-                                    <i class="fas fa-fire"></i> POPULAR
+                                    <i class="fas fa-fire"></i> {{ __('POPULAR') }}
                                 </span>
                             </div>
                             <div class="absolute bottom-4 right-4 px-3 py-1 bg-black/70 backdrop-blur-sm text-white text-xs rounded-full border border-white/10">
@@ -622,7 +656,7 @@
                             
                             <div class="flex justify-between items-center pt-4 border-t border-white/5">
                                 <div>
-                                    <span class="text-xs text-gray-600 block">Desde</span>
+                                    <span class="text-xs text-gray-600 block">{{ __('From') }}</span>
                                     <span class="price-tag text-xl">
                                         ${{ number_format($item['precio'], 2) }}
                                     </span>
@@ -631,13 +665,13 @@
                                 <div class="flex gap-2">
                                     <button class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-orange-500 hover:bg-orange-500 hover:text-white transition-all hover:scale-110"
                                             onclick="agregarAlCarrito({{ $index }})"
-                                            data-tooltip="Agregar al carrito">
+                                            data-tooltip="{{ __('Add to cart') }}">
                                         <i class="fas fa-shopping-cart"></i>
                                     </button>
                                     
                                     <a href="{{ route('producto.detalle', $index) }}" 
                                        class="w-10 h-10 bg-gradient-to-r from-orange-500 to-pink-500 rounded-full flex items-center justify-center text-white hover:scale-110 transition"
-                                       data-tooltip="Ver detalles">
+                                       data-tooltip="{{ __('View details') }}">
                                         <i class="fas fa-eye"></i>
                                     </a>
                                 </div>
@@ -651,7 +685,7 @@
         <!-- Botón ver más -->
         <div class="text-center mt-16">
             <a href="{{ route('menu') }}" class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-orange-500 to-pink-500 text-white rounded-full font-bold hover:shadow-2xl hover:shadow-orange-500/30 transition-all hover:scale-105 group">
-                Ver menú completo
+                {{ __('View full menu') }}
                 <i class="fas fa-arrow-right group-hover:translate-x-2 transition"></i>
             </a>
         </div>
@@ -666,9 +700,9 @@
     
     <div class="relative max-w-7xl mx-auto px-6">
         <div class="text-center mb-16">
-            <span class="text-orange-500 font-bold tracking-[0.3em] uppercase text-sm">TESTIMONIOS</span>
+            <span class="text-orange-500 font-bold tracking-[0.3em] uppercase text-sm">{{ __('TESTIMONIALS') }}</span>
             <h2 class="text-4xl font-bold text-white mt-4">
-                Lo que dicen <span class="text-gradient">nuestros clientes</span>
+                {{ __('What our') }} <span class="text-gradient">{{ __('customers say') }}</span>
             </h2>
         </div>
         
@@ -681,7 +715,7 @@
                         {{ chr(64 + $i) }}
                     </div>
                     <div>
-                        <h4 class="font-bold text-white">Cliente Feliz</h4>
+                        <h4 class="font-bold text-white">{{ __('Happy Customer') }}</h4>
                         <div class="text-orange-500 text-sm">
                             @for($j = 1; $j <= 5; $j++)
                                 <i class="fas fa-star"></i>
@@ -690,10 +724,121 @@
                     </div>
                 </div>
                 <p class="text-gray-400 italic">
-                    "Los mejores chilaquiles que he probado. El sabor es increíble y la atención es maravillosa. 100% recomendado."
+                    "{{ __('The best chilaquiles I\'ve ever tasted. The flavor is incredible and the service is wonderful. 100% recommended.') }}"
                 </p>
             </div>
             @endfor
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- NUEVA SECCIÓN: UBICACIÓN Y CONTACTO CON MAPA -->
+<!-- ============================================ -->
+<section id="ubicacion" class="relative py-32 bg-gradient-to-b from-black to-zinc-950 overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 left-1/2 w-[600px] h-[600px] bg-gradient-to-r from-orange-500 to-pink-500 rounded-full filter blur-3xl animate-pulse"></div>
+    </div>
+    
+    <div class="relative max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <span class="px-6 py-2 bg-gradient-to-r from-orange-500/10 to-pink-500/10 text-orange-500 rounded-full text-sm font-bold border border-orange-500/20 inline-block mb-6 shimmer">
+                📍 {{ __('VISITANOS') }}
+            </span>
+            <h2 class="text-5xl font-bold text-white mb-6">
+                {{ __('¿Dónde') }} <span class="text-gradient">{{ __('encontrarnos?') }}</span>
+            </h2>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                {{ __('Te esperamos con los brazos abiertos y el mejor sabor de la zona') }}
+            </p>
+        </div>
+        
+        <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+            <!-- Mapa de Google Maps -->
+            <div class="map-container animate-slide-left">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3766.0161016208262!2d-99.49953412573927!3d19.28166598196568!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cdf5a91afbe2c3%3A0x7a82d03cddefc25b!2sCocina%20Tania!5e0!3m2!1ses!2smx!4v1776184694226!5m2!1ses!2smx" 
+                    width="100%" 
+                    height="450" 
+                    style="border:0; min-height: 400px;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            
+            <!-- Información de contacto -->
+            <div class="contact-card p-8 flex flex-col justify-between animate-slide-right">
+                <div>
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="info-icon">
+                            <i class="fas fa-map-pin text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">{{ __('Dirección') }}</h3>
+                            <p class="text-gray-400">
+                                Cocina Tania<br>
+                                Estado de México, México
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="info-icon">
+                            <i class="fas fa-phone-alt text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">{{ __('Teléfono') }}</h3>
+                            <a href="tel:7227294599" class="text-gray-400 hover:text-orange-500 transition text-xl font-semibold">
+                                722 729 4599
+                            </a>
+                            <p class="text-gray-500 text-sm mt-1">{{ __('Llamanos para hacer tu reserva o pedido') }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="info-icon">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">{{ __('WhatsApp') }}</h3>
+                            <a href="https://wa.me/7227294599?text=Hola%2C%20quisiera%20hacer%20un%20pedido" 
+                               target="_blank"
+                               class="text-gray-400 hover:text-green-500 transition text-xl font-semibold">
+                                722 729 4599
+                            </a>
+                            <p class="text-gray-500 text-sm mt-1">{{ __('Ordena directamente via WhatsApp') }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="info-icon">
+                            <i class="far fa-clock text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">{{ __('Horarios de apertura') }}</h3>
+                            <div class="text-gray-400">
+                                <p>Lunes a Domingo: 9:00 AM - 6:00 PM</p>
+                                <p class="text-sm text-gray-500 mt-1">{{ __('Cocina abierta hasta las 5:30 PM') }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Botones de acción -->
+                <div class="grid grid-cols-2 gap-4 mt-8">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Cocina+Tania" 
+                       target="_blank"
+                       class="text-center py-3 bg-gradient-to-r from-orange-500 to-pink-500 text-white rounded-xl font-bold hover:scale-105 transition-all">
+                        <i class="fas fa-directions mr-2"></i> {{ __('Obtener ubicación') }}
+                    </a>
+                    <a href="https://wa.me/7227294599?text=Hola%2C%20quisiera%20hacer%20un%20pedido" 
+                       target="_blank"
+                       class="text-center py-3 border-2 border-orange-500/50 text-orange-500 rounded-xl font-bold hover:bg-orange-500/10 hover:scale-105 transition-all">
+                        <i class="fab fa-whatsapp mr-2"></i> {{ __('Ordenar ahora') }}
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -704,27 +849,6 @@
         <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b" class="w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-r from-black via-black/95 to-black"></div>
     </div>
-    
-    <div class="relative max-w-4xl mx-auto text-center px-6">
-        <h2 class="text-4xl md:text-5xl font-bold text-white mb-6" data-aos="fade-up">
-            ¿Listo para una <span class="text-gradient">experiencia</span> única?
-        </h2>
-        
-        <p class="text-xl text-gray-300 mb-12" data-aos="fade-up" data-aos-delay="100">
-            Visítanos o pide a domicilio. Te esperamos con los brazos abiertos y la mesa puesta.
-        </p>
-        
-        <div class="flex flex-col sm:flex-row gap-6 justify-center" data-aos="fade-up" data-aos-delay="200">
-            <a href="#" class="px-10 py-5 bg-gradient-to-r from-orange-500 to-pink-500 text-white rounded-full font-bold text-lg hover:shadow-2xl hover:shadow-orange-500/30 transition-all hover:scale-105 group">
-                <i class="fas fa-map-pin mr-2"></i>
-                Cómo llegar
-            </a>
-            <a href="#" class="px-10 py-5 border-2 border-orange-500/50 text-orange-500 rounded-full font-bold text-lg hover:bg-orange-500/10 transition-all hover:scale-105 group">
-                <i class="fab fa-whatsapp mr-2"></i>
-                Pedir por WhatsApp
-            </a>
-        </div>
-    </div>
 </section>
 
 <!-- BOTÓN FLOTANTE DE ACCIÓN -->
@@ -734,7 +858,7 @@
 
 <!-- TOOLTIP Y NOTIFICACIONES -->
 <div id="toast" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-orange-500 to-pink-500 text-white px-6 py-3 rounded-full shadow-lg z-50 transition-all duration-500 opacity-0 translate-y-10">
-    🎉 Producto agregado al carrito
+    🎉 {{ __('Product added to cart') }}
 </div>
 @endsection
 
@@ -760,10 +884,9 @@
     }
 
     // Función para mostrar toast
-    function showToast(message) {
+    function showToast(message, isError = false) {
         const toast = document.getElementById('toast');
-        toast.querySelector('span')?.remove();
-        toast.innerHTML = `🎉 ${message}`;
+        toast.innerHTML = `${isError ? '❌' : '🎉'} ${message}`;
         toast.classList.remove('opacity-0', 'translate-y-10');
         toast.classList.add('opacity-100', 'translate-y-0');
         
@@ -774,20 +897,54 @@
     }
 
     // Función para agregar al carrito
-    function agregarAlCarrito(productoId) {
-        showToast('Producto agregado al carrito');
+    function agregarAlCarrito(productoId, cantidad = 1) {
+        const isAuthenticated = {{ Auth::check() ? 'true' : 'false' }};
         
-        // Aquí puedes agregar la lógica real del carrito
-        console.log('Producto agregado:', productoId);
+        if (!isAuthenticated) {
+            showToast('Debes iniciar sesión para agregar productos al carrito', true);
+            setTimeout(() => {
+                window.location.href = '{{ route("login") }}';
+            }, 1500);
+            return;
+        }
+        
+        fetch('{{ route("cliente.carrito.agregar", 0) }}'.replace('/0', '/' + productoId), {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ cantidad: cantidad })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                showToast(data.message || 'Producto agregado al carrito');
+                // Actualizar contador del carrito si es necesario
+                const contador = document.querySelector('.cart-count');
+                if (contador && data.total_items) {
+                    contador.textContent = data.total_items;
+                }
+            } else if (data.error) {
+                showToast(data.message || 'Error al agregar al carrito', true);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showToast('Error al agregar al carrito', true);
+        });
     }
 
     // Smooth scroll para los enlaces internos
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId !== '#') {
+                e.preventDefault();
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
             }
         });
     });

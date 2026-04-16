@@ -66,7 +66,7 @@
                         <i class="fas fa-shopping-cart"></i>
                         Agregar al carrito
                     </button>
-                    <a href="{{ route('cliente.carrito') }}" 
+                    <a href="{{ route('cliente.carrito.index') }}"
                        class="px-6 py-4 border-2 border-orange-500/30 text-orange-500 rounded-xl hover:bg-orange-500/10 transition flex items-center justify-center">
                         <i class="fas fa-arrow-right"></i>
                     </a>

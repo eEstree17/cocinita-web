@@ -38,16 +38,8 @@
                 <h3 class="text-white font-bold text-lg mb-4">Horarios</h3>
                 <ul class="space-y-2 text-gray-500">
                     <li class="flex justify-between">
-                        <span>Lun - Vie</span>
-                        <span class="text-white">9:00 - 22:00</span>
-                    </li>
-                    <li class="flex justify-between">
-                        <span>Sábados</span>
-                        <span class="text-white">10:00 - 23:00</span>
-                    </li>
-                    <li class="flex justify-between">
-                        <span>Domingos</span>
-                        <span class="text-white">10:00 - 20:00</span>
+                        <span>Lun - Dom</span>
+                        <span class="text-white">9:00 - 18:00</span>
                     </li>
                 </ul>
             </div>

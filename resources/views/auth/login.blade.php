@@ -19,6 +19,12 @@
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-20px); }
         }
+        @media (max-width: 640px) {
+            .login-card {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+        }
     </style>
 </head>
 <body class="h-screen bg-cover bg-center flex items-center justify-center relative overflow-hidden" 
@@ -27,12 +33,9 @@
     <!-- Elementos decorativos flotantes -->
     <div class="absolute top-20 left-20 text-8xl opacity-10 float-animation">🌮</div>
     <div class="absolute bottom-20 right-20 text-8xl opacity-10 float-animation" style="animation-delay: 2s;">🍳</div>
-    <div class="absolute top-40 right-40 text-6xl opacity-10 float-animation" style="animation-delay: 4s;">🌶️</div>
-    
-    <!-- Patrón de fondo -->
     <div class="absolute inset-0 bg-pattern opacity-20"></div>
 
-    <!-- Botón volver mejorado -->
+    <!-- Botón volver -->
     <div class="absolute top-8 left-8 z-20">
         <a href="{{ route('home') }}" class="group flex items-center gap-3 text-orange-500 hover:text-orange-400 transition-all duration-300 bg-black/30 backdrop-blur-sm px-6 py-3 rounded-full border border-orange-500/30">
             <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
@@ -41,13 +44,13 @@
     </div>
 
     <!-- Logo flotante -->
-    <div class="absolute top-8 right-8 text-4xl bg-orange-500/10 p-4 rounded-2xl backdrop-blur-sm border border-orange-500/30">
+    <div class="absolute top-8 right-8 text-4xl opacity-20 md:opacity-100 md:opacity-10">
         🍳
     </div>
 
-    <div class="relative z-10 bg-gradient-to-br from-[#1a1a1a] to-[#2a1a14] p-10 rounded-3xl border border-orange-500/30 w-full max-w-md shadow-2xl backdrop-blur-sm transform hover:scale-[1.02] transition-all duration-500">
+    <!-- Formulario de login -->
+    <div class="relative z-10 bg-gradient-to-br from-[#1a1a1a] to-[#2a1a14] p-8 md:p-10 rounded-3xl border border-orange-500/30 w-full max-w-md shadow-2xl backdrop-blur-xl login-card">
         
-        <!-- Header con ícono animado -->
         <div class="text-center mb-8">
             <div class="text-7xl mb-4 inline-block p-4 bg-gradient-to-br from-orange-500/20 to-pink-500/20 rounded-3xl float-animation">
                 🍳
@@ -58,7 +61,6 @@
             <p class="text-gray-400 mt-2">¡Bienvenido de nuevo!</p>
         </div>
 
-        <!-- Mensajes de error -->
         @if($errors->any())
             <div class="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
                 <div class="flex items-center gap-3 text-red-500">
@@ -68,7 +70,6 @@
             </div>
         @endif
 
-        <!-- Mensaje de éxito (ej: registro exitoso) -->
         @if(session('status'))
             <div class="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-xl">
                 <div class="flex items-center gap-3 text-green-500">
@@ -81,41 +82,31 @@
         <form method="POST" action="{{ route('login') }}" class="space-y-6">
             @csrf
             
-            <!-- Campo Email -->
             <div>
-                <label class="block text-gray-300 text-sm mb-2 font-medium">
-                    <i class="fas fa-envelope mr-2 text-orange-500"></i>
-                    Correo electrónico
-                </label>
-                <div class="relative group">
-                    <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-orange-500 transition-colors"></i>
+                <label class="block text-gray-400 text-sm mb-2">Correo electrónico</label>
+                <div class="relative">
+                    <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
                     <input type="email" 
                            name="email" 
                            value="{{ old('email') }}"
                            placeholder="admin@cocinitatany.com" 
-                           class="w-full bg-white/5 border border-orange-500/20 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-600 focus:outline-none focus:border-orange-500 focus:bg-white/10 transition-all @error('email') border-red-500 @enderror"
-                           required
-                           autofocus>
+                           class="w-full bg-white/5 border border-orange-500/20 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-600 focus:outline-none focus:border-orange-500 focus:bg-white/10 transition @error('email') border-red-500 @enderror"
+                           required>
                 </div>
             </div>
             
-            <!-- Campo Contraseña -->
             <div>
-                <label class="block text-gray-300 text-sm mb-2 font-medium">
-                    <i class="fas fa-lock mr-2 text-orange-500"></i>
-                    Contraseña
-                </label>
-                <div class="relative group">
-                    <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-orange-500 transition-colors"></i>
+                <label class="block text-gray-400 text-sm mb-2">Contraseña</label>
+                <div class="relative">
+                    <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
                     <input type="password" 
                            name="password"
                            placeholder="••••••••" 
-                           class="w-full bg-white/5 border border-orange-500/20 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-600 focus:outline-none focus:border-orange-500 focus:bg-white/10 transition-all @error('password') border-red-500 @enderror"
+                           class="w-full bg-white/5 border border-orange-500/20 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-600 focus:outline-none focus:border-orange-500 focus:bg-white/10 transition @error('password') border-red-500 @enderror"
                            required>
                 </div>
             </div>
 
-            <!-- Recordarme y Olvidé contraseña -->
             <div class="flex items-center justify-between">
                 <label class="flex items-center gap-2 cursor-pointer group">
                     <input type="checkbox" name="remember" class="w-4 h-4 rounded border-gray-600 bg-white/5 text-orange-500 focus:ring-orange-500 focus:ring-offset-0">
@@ -127,79 +118,54 @@
                 </a>
             </div>
             
-            <!-- Botón de login -->
             <button type="submit" 
-                    class="w-full bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 text-white font-bold py-4 rounded-xl transition-all transform hover:scale-[1.02] hover:shadow-lg hover:shadow-orange-500/30 relative overflow-hidden group">
-                <span class="relative z-10 flex items-center justify-center gap-2">
-                    Iniciar sesión
-                    <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                </span>
-                <div class="absolute inset-0 bg-gradient-to-r from-pink-500 to-orange-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    class="w-full bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 text-white font-bold py-4 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg shadow-orange-500/30">
+                Iniciar sesión
             </button>
-
-            <!-- Credenciales de prueba (solo desarrollo) -->
-            @if(app()->environment('local'))
-                <div class="mt-6 p-4 bg-white/5 rounded-xl border border-white/10">
-                    <p class="text-xs text-gray-500 mb-3 flex items-center gap-2">
-                        <i class="fas fa-flask text-orange-500"></i>
-                        Credenciales de prueba:
-                    </p>
-                    <div class="grid grid-cols-2 gap-3 text-xs">
-                        <div class="p-2 bg-black/30 rounded-lg">
-                            <p class="text-orange-500 font-bold mb-1">Administrador</p>
-                            <p class="text-gray-400">admin@cocinitatany.com</p>
-                            <p class="text-gray-600">••••••••</p>
-                        </div>
-                        <div class="p-2 bg-black/30 rounded-lg">
-                            <p class="text-orange-500 font-bold mb-1">Cliente</p>
-                            <p class="text-gray-400">cliente@test.com</p>
-                            <p class="text-gray-600">••••••••</p>
-                        </div>
-                    </div>
-                </div>
-            @endif
         </form>
 
-        <!-- Enlace a registro -->
-        <div class="text-center mt-8 pt-6 border-t border-white/5">
+        <div class="text-center mt-8 space-y-3">
             <p class="text-gray-400">
                 ¿No tienes cuenta? 
-                <a href="{{ route('register') }}" class="text-orange-500 font-bold hover:text-orange-400 transition hover:underline">
-                    Regístrate aquí
+                <a href="{{ route('register') }}" class="text-orange-500 font-bold hover:text-orange-400 transition">
+                    Regístrate
                 </a>
             </p>
             
-            <!-- Separador con íconos -->
-            <div class="relative my-6">
+            <!-- Separador -->
+            <div class="relative">
                 <div class="absolute inset-0 flex items-center">
                     <div class="w-full border-t border-white/5"></div>
                 </div>
-                <div class="relative flex justify-center">
-                    <span class="px-4 bg-[#1a1a1a] text-gray-600 text-sm">o continúa con</span>
+                <div class="relative flex justify-center text-xs">
+                    <span class="px-4 bg-[#1a1a1a] text-gray-600">o continúa con</span>
                 </div>
             </div>
 
-            <!-- Botones sociales -->
+            <!-- Botones sociales con enlaces funcionales -->
             <div class="grid grid-cols-2 gap-3">
-                <button class="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition-all border border-white/5 hover:border-orange-500/30 group">
-                    <i class="fab fa-google text-gray-400 group-hover:text-orange-500 transition-colors"></i>
-                </button>
-                <button class="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition-all border border-white/5 hover:border-orange-500/30 group">
-                    <i class="fab fa-facebook-f text-gray-400 group-hover:text-orange-500 transition-colors"></i>
-                </button>
+                <a href="{{ route('auth.google') }}" 
+                   class="flex items-center justify-center gap-2 p-3 bg-white/5 rounded-xl hover:bg-white/10 transition border border-white/5 group">
+                    <i class="fab fa-google text-red-500 text-xl group-hover:scale-110 transition"></i>
+                    <span class="text-gray-300 text-sm">Google</span>
+                </a>
+                <a href="{{ route('auth.facebook') }}" 
+                   class="flex items-center justify-center gap-2 p-3 bg-white/5 rounded-xl hover:bg-white/10 transition border border-white/5 group">
+                    <i class="fab fa-facebook-f text-blue-500 text-xl group-hover:scale-110 transition"></i>
+                    <span class="text-gray-300 text-sm">Facebook</span>
+                </a>
             </div>
         </div>
     </div>
 
     <script>
-        // Animación para el input focus
-        document.querySelectorAll('input').forEach(input => {
-            input.addEventListener('focus', function() {
-                this.parentElement.classList.add('ring-2', 'ring-orange-500/50', 'rounded-xl');
-            });
-            input.addEventListener('blur', function() {
-                this.parentElement.classList.remove('ring-2', 'ring-orange-500/50', 'rounded-xl');
-            });
+        // Prevenir que el formulario se envíe múltiples veces
+        document.querySelector('form')?.addEventListener('submit', function(e) {
+            const btn = this.querySelector('button[type="submit"]');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Iniciando sesión...';
+            }
         });
     </script>
 </body>

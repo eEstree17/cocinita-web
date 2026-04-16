@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.empleado')
 
 @section('title', 'Panel de Empleado')
 
@@ -235,7 +235,7 @@
                             <h1 class="text-3xl md:text-4xl font-bold text-white">
                                 ¡Bienvenido, <span class="text-gradient">{{ Auth::user()->name }}</span>!
                             </h1>
-                            <p class="text-gray-400 text-lg">{{ now()->format('l, d \\d\\e F \\d\\e Y') }}</p>
+                            <p class="text-gray-400 text-lg">{{ now()->locale('es')->isoFormat('dddd, D [de] MMMM [de] YYYY') }}</p>
                             <p class="text-gray-500 text-sm mt-1">Panel de Empleado - Gestión de mesas y pedidos</p>
                         </div>
                     </div>
